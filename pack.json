@@ -8,11 +8,6 @@
   "description": "Image-generation request PODs (CGenImageJob) + .rig codec. DATA ONLY. Speaks rig.genimage.request",
   "dependencies": [
     {
-      "name": "rigComponent",
-      "url": "https://github.com/rigkid/rigComponent.git",
-      "ref": "main"
-    },
-    {
       "name": "rigProject",
       "url": "https://github.com/rigkid/rigProject.git",
       "ref": "main"
