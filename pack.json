@@ -6,13 +6,7 @@
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
   "description": "Image-generation request PODs (CGenImageJob) + .rig codec. DATA ONLY. Speaks rig.genimage.request",
-  "dependencies": [
-    {
-      "name": "rigProject",
-      "url": "https://github.com/rigkid/rigProject.git",
-      "ref": "main"
-    }
-  ],
+  "dependencies": [],
   "include_paths": [
     "src"
   ]

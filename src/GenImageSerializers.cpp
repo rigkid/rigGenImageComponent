@@ -1,8 +1,8 @@
 #include "GenImageSerializers.h"
 
-#include "AddSerializer.h"
+#include "ecs/AddSerializer.h"
+#include "ecs/EntityIdRemap.h"
 #include "CGenImageJob.h"
-#include "EntityIdRemap.h"
 
 #include <string>
 #include <unordered_map>

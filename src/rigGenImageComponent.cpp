@@ -1,15 +1,13 @@
 #include "rigGenImageComponent.h"
 
+#include <memory>
+#include <spdlog/spdlog.h>
 #include "core/RigKitEngine.h"
 #include "core/pack/MPack.h"
 #include "core/pack/PackRegistry.h"
 #include "ecs/MEcs.h"
 #include "CGenImageJob.h"
 #include "GenImageSerializers.h"
-#include "rigProject.h"
-
-#include <memory>
-#include <spdlog/spdlog.h>
 
 namespace rigkit {
 
@@ -32,14 +30,8 @@ void rigGenImageComponent::setup() {
 
 	ecs->registerComponent<ecs::CGenImageJob>("GenImageJob", true);
 
-	if (auto* packs = engine->getPackManager()) {
-		if (auto doc = std::dynamic_pointer_cast<rigProject>(packs->getPack("rigProject"))) {
-			genimage::registerProjectSerializers(doc->serializer().registry());
-			spdlog::info("[rigGenImageComponent] filed CGenImageJob .rig codec");
-		} else {
-			spdlog::warn("[rigGenImageComponent] rigProject not loaded - job codec skipped");
-		}
-	}
+	genimage::registerProjectSerializers(ecs->serializers());
+	spdlog::info("[rigGenImageComponent] filed CGenImageJob .rig codec");
 
 	spdlog::info("[rigGenImageComponent] announced GenImageJob");
 }

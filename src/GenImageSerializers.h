@@ -3,8 +3,7 @@
 /**
  * @file
  * @brief Register `CGenImageJob` codecs on a document serializer registry.
- * @details Call from **rigGenImage** setup when **rigGenImageComponent** and
- * **rigProject** are loaded.
+ * @details Call from **rigGenImageComponent** setup with `ecs->serializers()`.
  */
 
 namespace rigkit {
